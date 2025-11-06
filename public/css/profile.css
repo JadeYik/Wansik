@@ -60,14 +60,28 @@ body {
 
 
 .profile-class {
-    padding-top: 20px;
+    padding-top: 40px;
+    padding-bottom: 30px;
     /* background-color: brown; */
     display: flex;
     /* flex-direction: column; */
     justify-content: space-evenly;
     align-items: flex-start;
+    gap: 30px;
     /* text-align: center; */
 
+}
+
+@media (max-width: 768px) {
+    .profile-class {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    #profile-text-container {
+        width: 100%;
+        max-width: 600px;
+    }
 }
 
 .profile-icon-container {
@@ -82,18 +96,26 @@ body {
     /* margin-top: 10px; */
     height: 250px;
     width: 250px;
-    border: black solid 1px;
+    border: 3px solid #E7A243;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     /* background-color: black; */
     display: flex;
     /* flex-direction: column; */
     justify-content: center;
     align-items: center;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
 
+#profile-icon:hover {
+    transform: scale(1.05);
 }
 
 #profile-icon>img {
-    max-width: 200px;
-    max-height: 200px;
+    max-width: 230px;
+    max-height: 230px;
+    object-fit: cover;
 }
 
 #profile-text-container {
@@ -112,19 +134,38 @@ body {
 
 .card-header{
     font-weight: bolder;
+    background-color: #E7A243;
+    color: white;
+    font-size: 1.2em;
 }
 .card-body{
     font-weight: bolder;
     height: 200px;
+    background-color: white;
+    padding: 25px;
+}
+
+.card {
+    border: 2px solid #E7A243;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
 }
 
 .text-profile-container{
     padding-top: 20px;
-    
+    color: #333;
+    font-weight: 600;
 }
 .text-profile-container-data{
     width: 250px;
     padding-top: 20px;
+    color: #555;
+    font-weight: 500;
 }
 
 .submit-btn,
@@ -134,21 +175,29 @@ body {
     color: black;
     font-weight: bolder;
     font-family: Arial, Helvetica, sans-serif;
+    transition: all 0.3s ease;
+    padding: 10px 20px;
+    border-radius: 5px;
 }
 
 .profile-edit:hover {
     background-color: #E7A243;
     border: #E7A243 solid 2px;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(231, 162, 67, 0.3);
 }
 
 .submit-btn{
     background-color: #E7A243;
+    transition: all 0.3s ease;
 }
 
 .submit-btn:hover {
     background-color: black;
     border: black 2px;
     color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 .close-btn{
@@ -157,22 +206,89 @@ body {
     color: #E7A243;
     font-weight: bolder;
     font-family: Arial, Helvetica, sans-serif;
+    transition: all 0.3s ease;
+    padding: 10px 20px;
+    border-radius: 5px;
 }
 
 .close-btn:hover{
     background-color: #E7A243;
     border: #E7A243 2px;
     color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(231, 162, 67, 0.3);
 }
 
 .history{
     margin-top: 30px;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 2em;
+    font-weight: bold;
+    color: #333;
+    padding: 10px 0;
 }
 
 .table-container {
-    margin-top: 30px;
-    border-radius: 20% !important;
-    border: black solid;
+    margin-top: 20px;
+    border-radius: 10px !important;
+    border: 2px solid #E7A243;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+.table-container thead {
+    background-color: #E7A243;
+    color: white;
+}
+
+.table-container thead th {
+    padding: 15px;
+    font-weight: bold;
+}
+
+.table-container tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.table-container tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+
+/* Modal Improvements */
+.modal-content {
+    border: 2px solid #E7A243;
+    border-radius: 10px;
+}
+
+.modal-header {
+    background-color: #E7A243;
+    color: white;
+    border-bottom: 2px solid #E7A243;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.input-group-text {
+    background-color: #E7A243;
+    color: white;
+    border: 1px solid #E7A243;
+    font-weight: 600;
+    min-width: 140px;
+}
+
+.form-control:focus {
+    border-color: #E7A243;
+    box-shadow: 0 0 0 0.2rem rgba(231, 162, 67, 0.25);
+}
+
+.modal-footer {
+    border-top: 1px solid #e9ecef;
+    padding: 20px;
+}
